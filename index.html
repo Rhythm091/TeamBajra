@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Bajra Nepal — Sponsorship Proposal 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0B10;
+    --surface:#14161F;
+    --surface-2:#1B1E29;
+    --line:#262A38;
+    --accent:#D4FF4F;       /* bajra / voltage */
+    --accent-2:#4A7FFF;     /* electric blue */
+    --crimson:#E8384F;      /* nepal pop */
+    --text:#F2F0E8;
+    --text-dim:#9BA0AF;
+    --text-dim2:#6B7080;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Chakra Petch',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:-0.01em;
+    line-height:1.02;
+  }
+  .mono{font-family:'Space Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  ::selection{background:var(--accent);color:#0A0B10;}
+
+  /* ---------- voltage scroll signature ---------- */
+  #voltage{
+    position:fixed;
+    left:0; top:0;
+    width:6px; height:100vh;
+    z-index:500;
+    pointer-events:none;
+  }
+  #voltage svg{width:100%;height:100%;display:block;}
+  #voltage .bolt-fill{
+    stroke:var(--accent);
+    stroke-width:6;
+    fill:none;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    filter:drop-shadow(0 0 6px rgba(212,255,79,0.8));
+    stroke-dasharray:2000;
+    stroke-dashoffset:2000;
+    transition:stroke-dashoffset .1s linear;
+  }
+  .bolt-track{
+    stroke:rgba(255,255,255,0.06);
+    stroke-width:6;
+    fill:none;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
+
+  /* ---------- sound toggle ---------- */
+  #soundToggle{
+    position:fixed;
+    right:26px; bottom:26px;
+    z-index:600;
+    display:flex; align-items:center; gap:9px;
+    background:rgba(20,22,31,0.9);
+    backdrop-filter:blur(8px);
+    border:1px solid var(--line);
+    color:var(--text-dim);
+    padding:12px 18px 12px 14px;
+    border-radius:100px;
+    cursor:pointer;
+    font-family:'Space Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.04em;
+    transition:border-color .25s, color .25s, transform .2s, box-shadow .25s;
+  }
+  #soundToggle:hover{transform:translateY(-2px); border-color:var(--accent); color:var(--text);}
+  #soundToggle svg{width:18px; height:18px; flex-shrink:0;}
+  #soundToggle.is-playing{
+    border-color:var(--accent);
+    color:var(--accent);
+    box-shadow:0 0 0 1px rgba(212,255,79,0.15), 0 8px 24px rgba(212,255,79,0.12);
+  }
+  #soundToggle.is-playing svg{color:var(--accent);}
+  #soundToggle .sound-label::after{content:"off";}
+  #soundToggle.is-playing .sound-label::after{content:"on";}
+  @media (max-width:640px){
+    #soundToggle{right:16px; bottom:16px; padding:11px 16px 11px 12px;}
+    #soundToggle .sound-label{display:none;}
+  }
+
+  /* ---------- top nav ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0;
+    z-index:400;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 5vw 22px 8vw;
+    mix-blend-mode:normal;
+    transition:background .3s ease, border-color .3s ease, padding .3s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    background:rgba(10,11,16,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:14px 5vw 14px 8vw;
+  }
+  .logo-slot{
+    display:flex; align-items:center; gap:12px;
+    font-family:'Chakra Petch',sans-serif;
+    font-weight:700; font-size:15px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+  .logo-mark{
+    width:34px;height:34px;
+    display:flex;align-items:center;justify-content:center;
+    /* Replace this whole element's inner SVG with <img src="assets/logo.png"> once you have your logo */
+  }
+  .logo-mark svg{width:100%;height:100%;}
+  nav.links{display:flex; gap:34px; font-size:13px; letter-spacing:0.04em;}
+  nav.links a{color:var(--text-dim); font-weight:500; transition:color .2s;}
+  nav.links a:hover{color:var(--accent);}
+  .nav-cta{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--accent); color:#0A0B10;
+    padding:10px 20px; border-radius:100px;
+    font-weight:700; font-size:13px;
+    letter-spacing:0.02em;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .nav-cta:hover{transform:translateY(-2px); box-shadow:0 8px 24px rgba(212,255,79,0.25);}
+  .nav-toggle{display:none;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:flex-end;
+    padding:0 8vw 90px 8vw;
+    overflow:hidden;
+  }
+  .hero-media{
+    position:absolute; inset:0;
+    z-index:0;
+  }
+  .hero-media video, .hero-media .fallback-bg{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:cover;
+  }
+  .fallback-bg{
+    background:
+      radial-gradient(ellipse 60% 50% at 30% 20%, rgba(74,127,255,0.18), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 80% 70%, rgba(212,255,79,0.10), transparent 60%),
+      linear-gradient(180deg, #0A0B10 0%, #0D0F16 60%, #0A0B10 100%);
+  }
+  .hero-media::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(10,11,16,0.35) 0%, rgba(10,11,16,0.55) 55%, rgba(10,11,16,0.96) 100%);
+  }
+  .hero-content{position:relative; z-index:2; max-width:1100px;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'Space Mono',monospace;
+    font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:22px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent); box-shadow:0 0 10px var(--accent); animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.25;}}
+  .hero h1{
+    font-size:clamp(3rem, 9vw, 7.5rem);
+    font-weight:700;
+    color:var(--text);
+  }
+  .hero h1 span{color:var(--accent);}
+  .hero p.sub{
+    margin-top:26px;
+    max-width:620px;
+    font-size:clamp(15px,1.6vw,18px);
+    color:var(--text-dim);
+    line-height:1.6;
+  }
+  .hero-actions{
+    margin-top:42px;
+    display:flex; gap:16px; flex-wrap:wrap; align-items:center;
+  }
+  .btn-primary{
+    background:var(--accent); color:#0A0B10;
+    padding:16px 30px; border-radius:100px;
+    font-weight:700; font-size:14px; letter-spacing:0.02em;
+    display:inline-flex; align-items:center; gap:10px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary:hover{transform:translateY(-3px); box-shadow:0 10px 30px rgba(212,255,79,0.3);}
+  .btn-ghost{
+    border:1px solid var(--line); color:var(--text);
+    padding:16px 28px; border-radius:100px;
+    font-weight:600; font-size:14px;
+    transition:border-color .2s, background .2s;
+  }
+  .btn-ghost:hover{border-color:var(--accent); background:rgba(212,255,79,0.06);}
+  .hero-scroll{
+    position:absolute; bottom:28px; right:8vw; z-index:2;
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    color:var(--text-dim2); font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.1em;
+  }
+  .hero-scroll .line{width:1px; height:34px; background:linear-gradient(var(--accent), transparent); animation:scrolldown 1.8s infinite;}
+  @keyframes scrolldown{0%{opacity:0;transform:translateY(-6px);}50%{opacity:1;}100%{opacity:0;transform:translateY(10px);}}
+
+  /* ---------- generic section ---------- */
+  section{
+    padding:140px 8vw;
+    position:relative;
+  }
+  .section-tight{padding:100px 8vw;}
+  .eyebrow-row{
+    display:flex; align-items:center; gap:12px;
+    font-family:'Space Mono',monospace;
+    font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:18px;
+  }
+  .eyebrow-row .num{color:var(--text-dim2);}
+  h2.section-title{
+    font-size:clamp(2.2rem, 4.2vw, 3.6rem);
+    font-weight:600;
+    max-width:900px;
+  }
+  .section-lede{
+    margin-top:20px;
+    max-width:640px;
+    color:var(--text-dim);
+    font-size:16px;
+    line-height:1.7;
+  }
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- stats bar ---------- */
+  .stats-bar{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .stat-cell{
+    padding:44px 30px;
+    border-right:1px solid var(--line);
+  }
+  .stat-cell:last-child{border-right:none;}
+  .stat-num{
+    font-family:'Chakra Petch',sans-serif;
+    font-weight:700;
+    font-size:clamp(2.2rem,3.6vw,3.4rem);
+    color:var(--accent);
+  }
+  .stat-label{
+    margin-top:8px;
+    color:var(--text-dim);
+    font-size:13px;
+    letter-spacing:0.02em;
+  }
+
+  /* ---------- story ---------- */
+  .story-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:80px;
+    margin-top:56px;
+    align-items:start;
+  }
+  .story-grid p{
+    color:var(--text-dim);
+    font-size:16px;
+    line-height:1.8;
+    margin-bottom:20px;
+  }
+  .story-grid p strong{color:var(--text); font-weight:600;}
+  .bajra-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:40px;
+  }
+  .bajra-card .word{
+    font-family:'Chakra Petch',sans-serif;
+    font-size:2.6rem;
+    font-weight:700;
+    color:var(--accent);
+    text-transform:uppercase;
+  }
+  .bajra-card .meaning{
+    font-family:'Space Mono',monospace;
+    color:var(--text-dim2);
+    font-size:13px;
+    margin-top:6px;
+    letter-spacing:0.04em;
+  }
+  .bajra-card p{color:var(--text-dim); font-size:14px; line-height:1.7; margin-top:20px;}
+  .bolt-icon{width:26px;height:26px;color:var(--accent);}
+
+  /* ---------- mission vision ---------- */
+  .mv-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:2px;
+    margin-top:56px;
+    background:var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .mv-cell{
+    background:var(--surface);
+    padding:48px;
+  }
+  .mv-cell h3{
+    font-size:1.6rem;
+    color:var(--accent);
+    margin-bottom:16px;
+  }
+  .mv-cell p{color:var(--text-dim); line-height:1.7; font-size:15.5px;}
+
+  /* ---------- track record table ---------- */
+  .track-table{
+    margin-top:50px;
+    width:100%;
+    border-collapse:collapse;
+  }
+  .track-table thead th{
+    text-align:left;
+    font-family:'Space Mono',monospace;
+    font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--text-dim2);
+    padding:0 20px 16px 20px;
+    border-bottom:1px solid var(--line);
+  }
+  .track-table tbody td{
+    padding:22px 20px;
+    border-bottom:1px solid var(--line);
+    font-size:15px;
+  }
+  .track-table tbody tr{transition:background .2s;}
+  .track-table tbody tr:hover{background:rgba(212,255,79,0.03);}
+  .result-pill{
+    display:inline-block;
+    padding:5px 14px;
+    border-radius:100px;
+    font-family:'Space Mono',monospace;
+    font-size:12px;
+    font-weight:700;
+  }
+  .r-1{background:rgba(212,255,79,0.14); color:var(--accent);}
+  .r-2{background:rgba(74,127,255,0.14); color:var(--accent-2);}
+  .r-3{background:rgba(232,56,79,0.14); color:var(--crimson);}
+  .level-tag{color:var(--text-dim2); font-size:13px;}
+
+  /* ---------- competition context ---------- */
+  .context-wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:80px;
+    align-items:center;
+    margin-top:56px;
+  }
+  .context-stats{display:flex; flex-direction:column; gap:36px;}
+  .context-stat .n{font-family:'Chakra Petch',sans-serif; font-size:3.2rem; font-weight:700; color:var(--text);}
+  .context-stat .l{color:var(--text-dim); font-size:14px; margin-top:4px;}
+  .context-copy p{color:var(--text-dim); line-height:1.8; font-size:16px; margin-bottom:18px;}
+  .context-copy p strong{color:var(--text);}
+
+  /* ---------- team ---------- */
+  .team-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:40px;
+    margin-top:56px;
+  }
+  .team-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .team-photo{
+    aspect-ratio:4/3;
+    background:linear-gradient(135deg, var(--surface-2), var(--surface));
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+    /* Swap this block for <img class="team-photo" src="assets/leader1.jpg"> etc when you have photos */
+  }
+  .team-photo .initials{
+    font-family:'Chakra Petch',sans-serif;
+    font-size:3.4rem; font-weight:700;
+    color:var(--line);
+  }
+  .team-photo .ph-tag{
+    position:absolute; bottom:14px; right:14px;
+    font-family:'Space Mono',monospace; font-size:10px;
+    color:var(--text-dim2); letter-spacing:0.08em;
+    border:1px solid var(--line); padding:4px 10px; border-radius:100px;
+  }
+  .team-info{padding:26px 28px 30px;}
+  .team-info h3{font-size:1.3rem; color:var(--text);}
+  .team-info .role{color:var(--accent); font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; margin-top:6px;}
+  .team-note{
+    margin-top:44px;
+    color:var(--text-dim); font-size:15px; line-height:1.7; max-width:760px;
+  }
+
+  /* ---------- substance ---------- */
+  .substance-list{margin-top:56px; display:flex; flex-direction:column;}
+  .substance-item{
+    display:grid;
+    grid-template-columns:90px 1fr;
+    gap:30px;
+    padding:34px 0;
+    border-top:1px solid var(--line);
+  }
+  .substance-item:last-child{border-bottom:1px solid var(--line);}
+  .substance-item .idx{font-family:'Chakra Petch',sans-serif; font-size:2rem; font-weight:700; color:var(--text-dim2);}
+  .substance-item h3{font-size:1.25rem; color:var(--text); margin-bottom:8px; text-transform:none; font-family:'Inter',sans-serif; font-weight:700;}
+  .substance-item p{color:var(--text-dim); font-size:15px; line-height:1.7; max-width:640px;}
+
+  /* ---------- sponsor value cards ---------- */
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+    margin-top:56px;
+  }
+  .value-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:32px;
+    transition:border-color .25s, transform .25s;
+  }
+  .value-card:hover{border-color:var(--accent); transform:translateY(-4px);}
+  .value-card .vic{width:30px; height:30px; color:var(--accent); margin-bottom:20px;}
+  .value-card h3{font-size:1.1rem; font-family:'Inter',sans-serif; font-weight:700; text-transform:none; margin-bottom:10px;}
+  .value-card p{color:var(--text-dim); font-size:14.5px; line-height:1.65;}
+
+  /* ---------- timeline ---------- */
+  .timeline{
+    margin-top:70px;
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:0;
+    position:relative;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute; top:11px; left:0; right:0; height:1px;
+    background:var(--line);
+  }
+  .tl-item{position:relative; padding-right:20px;}
+  .tl-dot{
+    width:22px; height:22px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--accent);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:26px; position:relative; z-index:2;
+  }
+  .tl-dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);}
+  .tl-item .month{font-family:'Space Mono',monospace; font-size:11px; color:var(--text-dim2); letter-spacing:0.06em; text-transform:uppercase;}
+  .tl-item .label{margin-top:8px; font-weight:600; font-size:14.5px; color:var(--text);}
+  .tl-item.highlight .tl-dot{background:var(--accent);}
+  .tl-item.highlight .month{color:var(--accent);}
+
+  /* ---------- tiers ---------- */
+  .tier-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+    margin-top:56px;
+  }
+  .tier-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:34px 26px;
+    display:flex; flex-direction:column;
+    transition:transform .25s, border-color .25s, box-shadow .25s;
+  }
+  .tier-card:hover{transform:translateY(-6px); box-shadow:0 20px 50px rgba(0,0,0,0.4);}
+  .tier-card.title-tier{
+    background:linear-gradient(180deg, rgba(212,255,79,0.08), var(--surface) 40%);
+    border-color:var(--accent);
+    position:relative;
+  }
+  .tier-card.title-tier::before{
+    content:"Recommended";
+    position:absolute; top:-13px; left:26px;
+    background:var(--accent); color:#0A0B10;
+    font-family:'Space Mono',monospace; font-size:10px; font-weight:700;
+    letter-spacing:0.06em; text-transform:uppercase;
+    padding:5px 12px; border-radius:100px;
+  }
+  .tier-name{font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-dim);}
+  .tier-price{font-family:'Chakra Petch',sans-serif; font-weight:700; font-size:2.1rem; margin-top:12px; color:var(--text);}
+  .tier-price span{font-size:13px; color:var(--text-dim2); font-family:'Space Mono',monospace; text-transform:uppercase; font-weight:400;}
+  .tier-headline{margin-top:14px; color:var(--text-dim); font-size:13.5px; line-height:1.6; min-height:56px;}
+  .tier-divider{height:1px; background:var(--line); margin:20px 0;}
+  .tier-benefits{list-style:none; display:flex; flex-direction:column; gap:11px; flex:1;}
+  .tier-benefits li{
+    font-size:13px; color:var(--text-dim);
+    padding-left:20px; position:relative; line-height:1.5;
+  }
+  .tier-benefits li::before{
+    content:"";
+    position:absolute; left:0; top:6px;
+    width:8px; height:8px;
+    background:var(--accent);
+    clip-path:polygon(45% 0%, 100% 0%, 55% 55%, 100% 55%, 20% 100%, 40% 45%, 0% 45%);
+  }
+
+  /* ---------- title tier detail ---------- */
+  .title-detail{
+    margin-top:70px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:56px;
+    display:grid;
+    grid-template-columns:0.8fr 1.2fr;
+    gap:60px;
+  }
+  .title-detail-left .kicker{font-family:'Space Mono',monospace; font-size:12px; color:var(--accent); letter-spacing:0.1em; text-transform:uppercase;}
+  .title-detail-left h3{font-size:2.2rem; margin-top:14px;}
+  .title-detail-left .price{font-family:'Chakra Petch',sans-serif; font-size:2.6rem; font-weight:700; color:var(--accent); margin-top:24px;}
+  .full-benefits{list-style:none; display:flex; flex-direction:column; gap:18px;}
+  .full-benefits li{
+    padding-left:26px; position:relative;
+    font-size:15px; color:var(--text-dim); line-height:1.6;
+  }
+  .full-benefits li strong{color:var(--text); font-weight:600;}
+  .full-benefits li::before{
+    content:"";
+    position:absolute; left:0; top:6px;
+    width:10px; height:10px;
+    background:var(--accent);
+    clip-path:polygon(45% 0%, 100% 0%, 55% 55%, 100% 55%, 20% 100%, 40% 45%, 0% 45%);
+  }
+
+  /* ---------- media / action programs ---------- */
+  .action-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+    margin-top:56px;
+  }
+  .action-card{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:36px 30px;
+    background:var(--surface);
+  }
+  .action-tag{font-family:'Space Mono',monospace; font-size:11px; color:var(--accent-2); letter-spacing:0.08em; text-transform:uppercase;}
+  .action-card h3{font-size:1.25rem; margin-top:14px; text-transform:none; font-family:'Inter',sans-serif; font-weight:700;}
+  .action-card p{margin-top:12px; color:var(--text-dim); font-size:14.5px; line-height:1.7;}
+
+  /* ---------- csr ---------- */
+  .csr-band{
+    background:linear-gradient(135deg, rgba(232,56,79,0.10), rgba(74,127,255,0.06));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:64px;
+    margin-top:56px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+  }
+  .csr-band p{color:var(--text-dim); font-size:16.5px; line-height:1.8;}
+  .csr-band p strong{color:var(--text);}
+  .csr-flag{display:flex; gap:10px;}
+  .csr-flag .bar{width:6px; height:70px; border-radius:4px;}
+
+  /* ---------- final cta ---------- */
+  .final-cta{
+    text-align:left;
+    background:var(--surface);
+    border-radius:24px;
+    border:1px solid var(--line);
+    padding:90px 8vw;
+    margin:0 8vw 0 8vw;
+    position:relative;
+    overflow:hidden;
+  }
+  .final-cta::after{
+    content:"";
+    position:absolute; right:-10%; top:-30%;
+    width:60%; height:160%;
+    background:radial-gradient(circle, rgba(212,255,79,0.10), transparent 65%);
+  }
+  .final-cta h2{font-size:clamp(2.4rem,5vw,4rem); max-width:780px; position:relative; z-index:2;}
+  .final-cta p{color:var(--text-dim); margin-top:22px; max-width:600px; font-size:16px; line-height:1.7; position:relative; z-index:2;}
+  .cta-deadline{
+    margin-top:36px;
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'Space Mono',monospace; font-size:13px;
+    color:var(--crimson);
+    border:1px solid rgba(232,56,79,0.35);
+    background:rgba(232,56,79,0.08);
+    padding:10px 18px; border-radius:100px;
+    position:relative; z-index:2;
+  }
+  .contact-row{
+    margin-top:46px;
+    display:flex; gap:18px; flex-wrap:wrap; align-items:center;
+    position:relative; z-index:2;
+  }
+  .contact-chip{
+    border:1px solid var(--line);
+    padding:14px 22px; border-radius:100px;
+    font-size:13.5px; color:var(--text-dim);
+    font-family:'Space Mono',monospace;
+  }
+
+  footer{
+    padding:50px 8vw 40px;
+    display:flex; justify-content:space-between; align-items:center;
+    color:var(--text-dim2); font-size:13px;
+    border-top:1px solid var(--line);
+    margin-top:100px;
+    flex-wrap:wrap; gap:14px;
+  }
+  footer .fmark{font-family:'Chakra Petch',sans-serif; color:var(--text-dim); letter-spacing:0.04em;}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    nav.links{display:none;}
+    .story-grid, .context-wrap, .csr-band, .title-detail{grid-template-columns:1fr;}
+    .mv-grid, .team-grid{grid-template-columns:1fr;}
+    .value-grid{grid-template-columns:repeat(2,1fr);}
+    .action-grid{grid-template-columns:1fr;}
+    .tier-grid{grid-template-columns:repeat(2,1fr);}
+    .stats-bar{grid-template-columns:repeat(2,1fr);}
+    .stat-cell:nth-child(2n){border-right:none;}
+    .stat-cell{border-bottom:1px solid var(--line);}
+    .timeline{grid-template-columns:repeat(3,1fr); row-gap:36px;}
+  }
+  @media (max-width:640px){
+    section{padding:90px 6vw;}
+    header{padding:16px 6vw; gap:10px;}
+    .logo-slot{font-size:12px; gap:8px;}
+    .logo-mark{width:26px;height:26px;}
+    .nav-cta{padding:9px 14px; font-size:11.5px;}
+    .hero{padding:0 6vw 70px;}
+    .value-grid{grid-template-columns:1fr;}
+    .tier-grid{grid-template-columns:1fr;}
+    .track-table{font-size:13px;}
+    .track-table thead th:nth-child(3), .track-table tbody td:nth-child(3){display:none;}
+    .final-cta{margin:0 6vw; padding:60px 7vw;}
+    .timeline{grid-template-columns:repeat(2,1fr);}
+  }
+</style>
+</head>
+<body>
+
+<!-- Voltage scroll-progress signature -->
+<!-- Background audio: drop your track into assets/the-rise-of-fire.mp3 and it plays automatically (muted at first, per browser rules) -->
+<audio id="bgAudio" loop preload="auto">
+  <source src="assets/The Rise of Fire.mp3" type="audio/mpeg">
+</audio>
+
+<button id="soundToggle" aria-label="Toggle sound" title="The Rise of Fire — tap for sound">
+  <svg id="iconMuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <path d="M4 9v6h4l5 5V4L8 9H4z"/>
+    <path d="M16 9l5 6M21 9l-5 6" stroke-linecap="round"/>
+  </svg>
+  <svg id="iconPlaying" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none;">
+    <path d="M4 9v6h4l5 5V4L8 9H4z"/>
+    <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" stroke-linecap="round"/>
+  </svg>
+  <span class="sound-label">Sound&nbsp;</span>
+</button>
+
+<div id="voltage">
+  <svg viewBox="0 0 6 1000" preserveAspectRatio="none">
+    <polyline class="bolt-track" points="4,0 1,120 5,240 1,360 4,480 1,600 5,720 1,840 4,940 2,1000"/>
+    <polyline class="bolt-fill" id="boltFill" points="4,0 1,120 5,240 1,360 4,480 1,600 5,720 1,840 4,940 2,1000"/>
+  </svg>
+</div>
+
+<header id="siteHeader">
+  <div class="logo-slot">
+    <span class="logo-mark">
+      <!-- LOGO PLACEHOLDER: replace the svg below with <img src="assets/logo.png" alt="Team Bajra Nepal"> once uploaded -->
+      <img src="assets/hero-poster.png" alt="Team Bajra Nepal">
+        <polygon points="13,1 4,14 11,14 9,23 20,9 12,9" fill="#D4FF4F"/>
+      </svg>
+    </span>
+    Team Bajra Nepal
+  </div>
+  <nav class="links">
+    <a href="#story">Story</a>
+    <a href="#record">Track Record</a>
+    <a href="#sponsor">For Sponsors</a>
+    <a href="#tiers">Tiers</a>
+  </nav>
+  <a href="https://wa.me/9779765962687?text=Hi%20Team%20Bajra%20Nepal%2C%20I%27m%20interested%20in%20sponsoring%20your%20Techniche%202026%20campaign." target="_blank" rel="noopener" class="nav-cta">Sponsor Us →</a>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" style="padding-top:0;">
+  <div class="hero-media">
+    <!--
+      VIDEO PLACEHOLDER:
+      Drop your robot-battle footage into an "assets" folder next to this file,
+      name it "robo-battle.mp4", and it will autoplay here automatically.
+      Until then, an electric gradient fallback is shown instead.
+    -->
+    <video autoplay muted loop playsinline poster="assets/hero-poster.jpg" id="heroVideo">
+      <source src="assets/robo-battle.mp4" type="video/mp4">
+    </video>
+    <div class="fallback-bg" id="fallbackBg"></div>
+  </div>
+  <div class="hero-content">
+    <div class="eyebrow"><span class="dot"></span> Techniche 2026 · IIT Guwahati · Departing 28 Aug 2026</div>
+    <h1>Built to <span>strike</span>.<br>Ready to <span>represent</span> Nepal.</h1>
+    <p class="sub">Team Bajra Nepal is a student-led robotics team from Kathmandu, headed to one of Asia's largest tech festivals to fight for a podium — again. We're inviting one partner to join the journey as our Title Sponsor.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/9779765962687?text=Hi%20Team%20Bajra%20Nepal%2C%20I%27m%20interested%20in%20sponsoring%20your%20Techniche%202026%20campaign." target="_blank" rel="noopener" class="btn-primary">Become Our Sponsor →</a>
+      <a href="#record" class="btn-ghost">See the Track Record</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>SCROLL</span><span class="line"></span></div>
+</section>
+
+<!-- ================= EXEC STATS ================= -->
+<div class="stats-bar reveal">
+  <div class="stat-cell">
+    <div class="stat-num">6</div>
+    <div class="stat-label">Podium finishes, national &amp; international</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">2</div>
+    <div class="stat-label">Countries competed in</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">20K+</div>
+    <div class="stat-label">Students expected at Techniche 2026</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">10+</div>
+    <div class="stat-label">Competitions and events completed</div>
+  </div>
+</div>
+
+<!-- ================= STORY ================= -->
+<section id="story">
+  <div class="eyebrow-row"><span class="num">01</span> Our Story</div>
+  <h2 class="section-title reveal">Why we build, not just theorize</h2>
+  <div class="story-grid">
+    <div class="reveal">
+      <p>Team Bajra Nepal began with a simple frustration: watching Nepali students learn robotics only in theory. <strong>We chose to build instead</strong> — machines that had to survive real competition arenas, not just pass an exam.</p>
+      <p>That decision took us to national podiums, then international ones, competing against university engineering departments with more funding, more time, and more resources than we had. <strong>We kept placing anyway.</strong></p>
+      <p>Bajra — the thunderbolt — is the name we chose because it reflects exactly how we build: fast, hard-hitting, and precise under pressure.</p>
+    </div>
+    <div class="bajra-card reveal">
+      <svg class="bolt-icon" viewBox="0 0 24 24" fill="none"><polygon points="13,1 4,14 11,14 9,23 20,9 12,9" fill="currentColor"/></svg>
+      <div class="word">Bajra</div>
+      <div class="meaning">/ˈbədʒ.rə/ — the thunderbolt</div>
+      <p>In Nepali tradition, Bajra is an unbreakable, lightning-fast weapon. We named the team after it because that's the standard we build to: strike hard, strike precisely, survive the arena.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MISSION / VISION ================= -->
+<section class="section-tight">
+  <div class="eyebrow-row"><span class="num">02</span> Mission &amp; Vision</div>
+  <h2 class="section-title reveal">Where we're headed</h2>
+  <div class="mv-grid">
+    <div class="mv-cell reveal">
+      <h3>Mission</h3>
+      <p>Build competition-grade robots and prove that Nepali youth engineering talent can compete at the international level.</p>
+    </div>
+    <div class="mv-cell reveal">
+      <h3>Vision</h3>
+      <p>A future where Nepali teams are a permanent fixture at events like Techniche — not a rare exception, but an expected competitor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRACK RECORD ================= -->
+<section id="record">
+  <div class="eyebrow-row"><span class="num">03</span> Track Record</div>
+  <h2 class="section-title reveal">Results that speak first</h2>
+  <p class="section-lede reveal">Before this campaign even begins, Team Bajra Nepal has already placed on national and international podiums against university-level competitors.</p>
+  <table class="track-table reveal">
+    <thead>
+      <tr><th>Competition</th><th>Result</th><th>Level</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Robo Race</td><td><span class="result-pill r-1">1st</span></td><td class="level-tag">National</td></tr>
+      <tr><td>Robo Soccer</td><td><span class="result-pill r-1">1st</span></td><td class="level-tag">National</td></tr>
+      <tr><td>Robo Sumo</td><td><span class="result-pill r-3">3rd</span></td><td class="level-tag">National</td></tr>
+      <tr><td>Robo Soccer — Celesta, IIT Patna</td><td><span class="result-pill r-2">1st Runner-up</span></td><td class="level-tag">International</td></tr>
+      <tr><td>Robo War — Kathmandu University</td><td><span class="result-pill r-2">2nd Runner-up</span></td><td class="level-tag">International</td></tr>
+      <tr><td>Robo War — Yathartha, Thapathali</td><td><span class="result-pill r-2">1st Runner-up</span></td><td class="level-tag">International</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= WHY TECHNICHE ================= -->
+<section class="section-tight">
+  <div class="eyebrow-row"><span class="num">04</span> The Stage</div>
+  <h2 class="section-title reveal">The biggest stage in the region</h2>
+  <div class="context-wrap">
+    <div class="context-copy reveal">
+      <p>Techniche, hosted by IIT Guwahati, is <strong>one of Asia's largest techno-management festivals</strong>. Organizers expect over 20,000 students on campus for the 2026 edition, continuing the growth trend from 50,000 recorded footfall in 2024.</p>
+      <p>For a Nepali youth team, competing here is not a school trip. It's a <strong>direct test against the region's top engineering talent</strong>, on one of its biggest stages — and your brand's chance to stand beside it.</p>
+    </div>
+    <div class="context-stats reveal">
+      <div class="context-stat"><div class="n">20,000+</div><div class="l">Students expected on campus, 2026</div></div>
+      <div class="context-stat"><div class="n">50,000</div><div class="l">Footfall recorded in 2024</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SUBSTANCE ================= -->
+<section class="section-tight">
+  <div class="eyebrow-row"><span class="num">05</span> Why Us</div>
+  <h2 class="section-title reveal">Built on substance, not claims</h2>
+  <div class="substance-list">
+    <div class="substance-item reveal">
+      <div class="idx">01</div>
+      <div>
+        <h3>Proven results, not promises.</h3>
+        <p>Six podium finishes across national and international arenas, before this campaign even begins.</p>
+      </div>
+    </div>
+    <div class="substance-item reveal">
+      <div class="idx">02</div>
+      <div>
+        <h3>We design and build our own robots.</h3>
+        <p>Every robot is conceived, designed, and assembled by our own team. We already own several competition-ready robots from past seasons, now being upgraded for Techniche 2026.</p>
+      </div>
+    </div>
+    <div class="substance-item reveal">
+      <div class="idx">03</div>
+      <div>
+        <h3>A track record with brands, not just competitions.</h3>
+        <p>We've already worked with recognized Nepali companies — partnerships that show we deliver visibility and value, not just accept sponsorship money.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SPONSOR VALUE ================= -->
+<section id="sponsor">
+  <div class="eyebrow-row"><span class="num">06</span> For Sponsors</div>
+  <h2 class="section-title reveal">What your brand gets</h2>
+  <p class="section-lede reveal">This isn't a one-day banner. It's an ongoing story your marketing, HR, and CSR teams can use long after Techniche ends.</p>
+  <div class="value-grid">
+    <div class="value-card reveal">
+      <svg class="vic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19h16M6 15l4-5 3 3 5-7"/></svg>
+      <h3>Brand Storytelling</h3>
+      <p>A real, ongoing story of youth innovation your marketing team can use for months, not one event.</p>
+    </div>
+    <div class="value-card reveal">
+      <svg class="vic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-4 5-5.5 7-5.5S17.5 16 19 20"/></svg>
+      <h3>Employer Branding</h3>
+      <p>Visible association with Nepal's most technically driven young talent, ahead of eventual hiring pipelines.</p>
+    </div>
+    <div class="value-card reveal">
+      <svg class="vic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.5-9-9c-1.5-3.5 1-7 4.5-7 2 0 3.5 1 4.5 2.5C13 6 14.5 5 16.5 5c3.5 0 6 3.5 4.5 7-2 4.5-9 9-9 9z"/></svg>
+      <h3>CSR Impact</h3>
+      <p>A concrete, reportable youth-STEM initiative for your annual CSR disclosures.</p>
+    </div>
+    <div class="value-card reveal">
+      <svg class="vic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      <h3>Digital Content Assets</h3>
+      <p>Documentary, reels, and photos you own the rights to use indefinitely.</p>
+    </div>
+    <div class="value-card reveal">
+      <svg class="vic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+      <h3>Innovation Leadership</h3>
+      <p>First-mover association with a growing, young, engaged audience.</p>
+    </div>
+    <div class="value-card reveal">
+      <svg class="vic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4v16l4-3 4 3 4-3 4 3V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z"/></svg>
+      <h3>Full Documentation</h3>
+      <p>Every commitment — logo placement, credits, and posts — tracked and delivered on schedule, the same way we deliver podium finishes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TIMELINE ================= -->
+<section class="section-tight">
+  <div class="eyebrow-row"><span class="num">07</span> Timeline</div>
+  <h2 class="section-title reveal">The road to Techniche 2026</h2>
+  <div class="timeline reveal">
+    <div class="tl-item"><div class="tl-dot"></div><div class="month">June</div><div class="label">Design</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="month">July</div><div class="label">Preparation</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="month">August</div><div class="label">Testing</div></div>
+    <div class="tl-item highlight"><div class="tl-dot"></div><div class="month">Aug 28</div><div class="label">Departure</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="month">September</div><div class="label">Competition + School Outreach</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="month">October</div><div class="label">Documentary Release</div></div>
+  </div>
+</section>
+
+<!-- ================= TIERS ================= -->
+<section id="tiers">
+  <div class="eyebrow-row"><span class="num">08</span> Sponsorship Tiers</div>
+  <h2 class="section-title reveal">Choose your level of partnership</h2>
+  <div class="tier-grid">
+    <div class="tier-card title-tier reveal">
+      <div class="tier-name">Title</div>
+      <div class="tier-price">NPR 90,000</div>
+      <div class="tier-headline">Robot naming rights + full campaign</div>
+      <div class="tier-divider"></div>
+      <ul class="tier-benefits">
+        <li>Robot naming rights</li>
+        <li>Daily dispatch series from Guwahati</li>
+        <li>Premium logo on chassis, jersey &amp; pit area</li>
+        <li>Return Impact school program</li>
+        <li>Departure showcase stage moment</li>
+        <li>"Made Possible By" documentary credit</li>
+      </ul>
+    </div>
+    <div class="tier-card reveal">
+      <div class="tier-name">Gold</div>
+      <div class="tier-price">NPR 60,000</div>
+      <div class="tier-headline">Premium branding + featured content</div>
+      <div class="tier-divider"></div>
+      <ul class="tier-benefits">
+        <li>Logo on robot, jerseys &amp; banners</li>
+        <li>Featured in dispatch series</li>
+        <li>Documentary credit mention</li>
+        <li>Named in school outreach</li>
+        <li>Certificate of Partnership</li>
+      </ul>
+    </div>
+    <div class="tier-card reveal">
+      <div class="tier-name">Silver</div>
+      <div class="tier-price">NPR 35,000</div>
+      <div class="tier-headline">Team &amp; banner branding</div>
+      <div class="tier-divider"></div>
+      <ul class="tier-benefits">
+        <li>Logo on jerseys &amp; pit banner</li>
+        <li>Dedicated appreciation post</li>
+        <li>Story mentions during competition</li>
+        <li>Certificate of Partnership</li>
+      </ul>
+    </div>
+    <div class="tier-card reveal">
+      <div class="tier-name">Bronze</div>
+      <div class="tier-price">NPR 15,000</div>
+      <div class="tier-headline">Event branding &amp; recognition</div>
+      <div class="tier-divider"></div>
+      <ul class="tier-benefits">
+        <li>Logo on pit banner</li>
+        <li>Group appreciation post</li>
+        <li>Certificate of Appreciation</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Title tier full detail -->
+  <div class="title-detail reveal">
+    <div class="title-detail-left">
+      <div class="kicker">Full Partnership Package</div>
+      <h3>Title Sponsor</h3>
+      <div class="price">NPR 90,000</div>
+    </div>
+    <ul class="full-benefits">
+      <li><strong>Robot Naming Rights</strong> — e.g. "Team Bajra Nepal's [Sponsor] Striker-01"</li>
+      <li><strong>Daily Live From Guwahati</strong> dispatch series, sponsor tagged throughout</li>
+      <li><strong>Premium logo placement</strong> — robot chassis, jerseys, banner, pit area, all print material</li>
+      <li><strong>Return Impact Program</strong> — school robotics demo sessions under your CSR/education banner</li>
+      <li><strong>Departure Showcase Event</strong> — public robot unveiling, media invited, sponsor stage moment</li>
+      <li><strong>Sponsor Appreciation Ceremony</strong> — trophies and certificates delivered to your office post-event</li>
+      <li><strong>"Made Possible By [Sponsor]"</strong> documentary short — permanent YouTube asset</li>
+      <li><strong>First right of renewal</strong> for next year's competition</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= MEDIA / ACTION PROGRAMS ================= -->
+<section class="section-tight">
+  <div class="eyebrow-row"><span class="num">09</span> In Action</div>
+  <h2 class="section-title reveal">A story that outlives the event</h2>
+  <div class="action-grid">
+    <div class="action-card reveal">
+      <div class="action-tag">Media Strategy</div>
+      <h3>The Documentary</h3>
+      <p>A professionally edited 3–5 minute film covering the full journey — build, departure, competition, and results — published permanently on YouTube with a "Made Possible By [Sponsor]" credit.</p>
+    </div>
+    <div class="action-card reveal">
+      <div class="action-tag">Digital Campaign</div>
+      <h3>Live, Daily, Tagged</h3>
+      <p>Daily Instagram and Reels dispatches during the competition window, tagging the sponsor in every post — build process, travel, arena footage, and results.</p>
+    </div>
+    <div class="action-card reveal">
+      <div class="action-tag">Return Impact</div>
+      <h3>The Story Continues at Home</h3>
+      <p>Free robotics demo sessions in local schools after the competition, framed explicitly under the sponsor's CSR/education initiative.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CSR ================= -->
+<section>
+  <div class="eyebrow-row"><span class="num">10</span> CSR Alignment</div>
+  <h2 class="section-title reveal">An investment in Nepal's youth</h2>
+  <div class="csr-band reveal">
+    <p>Team Bajra Nepal is <strong>entirely youth-led</strong> — high schoolers and recent graduates building and competing without institutional funding. Supporting us is a direct, visible investment in a Nepali youth-led STEM initiative, suitable for CSR and education-alignment reporting.</p>
+    <div class="csr-flag">
+      <div class="bar" style="background:var(--crimson);"></div>
+      <div class="bar" style="background:var(--accent-2);"></div>
+      <div class="bar" style="background:var(--accent);"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section id="cta" style="padding-bottom:100px;">
+  <div class="final-cta reveal">
+    <h2>Let's build this together.</h2>
+    <p>We're inviting your organization to join Team Bajra Nepal on the road to Techniche 2026. With departure set for August 28, we're finalizing sponsorship commitments now — so branding, documentary credits, and the departure showcase can include your name from day one.</p>
+    <div class="cta-deadline">⚡ Confirmation deadline: before 1 August 2026</div>
+    <div class="contact-row">
+      <a class="contact-chip" href="mailto:businesses.rhythm@gmail.com">✉ businesses.rhythm@gmail.com</a>
+      <a class="contact-chip" href="tel:+9779765962687">☎ +977 9765962687</a>
+      <a class="contact-chip" href="https://instagram.com/teambajranepal" target="_blank">@teambajranepal</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fmark">TEAM BAJRA NEPAL</div>
+  <div>Sponsorship Proposal 2026 · Techniche, IIT Guwahati</div>
+</footer>
+
+<script>
+  // background audio: "The Rise of Fire"
+  const bgAudio = document.getElementById('bgAudio');
+  const soundBtn = document.getElementById('soundToggle');
+  const iconMuted = document.getElementById('iconMuted');
+  const iconPlaying = document.getElementById('iconPlaying');
+  bgAudio.volume = 0.55;
+  bgAudio.muted = true;
+
+  function setPlayingUI(isPlaying){
+    soundBtn.classList.toggle('is-playing', isPlaying);
+    iconMuted.style.display = isPlaying ? 'none' : 'block';
+    iconPlaying.style.display = isPlaying ? 'block' : 'none';
+  }
+
+  // try a silent autoplay so the track is primed and ready the moment sound is enabled
+  bgAudio.play().catch(()=>{ /* browser blocked autoplay entirely — button still works */ });
+  setPlayingUI(false);
+
+  soundBtn.addEventListener('click', () => {
+    if (bgAudio.muted || bgAudio.paused) {
+      bgAudio.muted = false;
+      bgAudio.play().then(()=> setPlayingUI(true)).catch(()=> setPlayingUI(false));
+    } else {
+      bgAudio.muted = true;
+      setPlayingUI(false);
+    }
+  });
+
+  // header background on scroll
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // voltage bolt scroll progress
+  const boltFill = document.getElementById('boltFill');
+  const boltLength = 2000;
+  function updateBolt(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? scrollTop / docHeight : 0;
+    boltFill.style.strokeDashoffset = boltLength - (boltLength * pct);
+  }
+  window.addEventListener('scroll', updateBolt);
+  updateBolt();
+
+  // reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+
+  // hide fallback background once video actually plays
+  const heroVideo = document.getElementById('heroVideo');
+  const fallbackBg = document.getElementById('fallbackBg');
+  heroVideo.addEventListener('playing', () => { fallbackBg.style.opacity = '0'; });
+  heroVideo.addEventListener('error', () => { heroVideo.style.display = 'none'; });
+  // if no video source loads within 2s, keep fallback visible
+  setTimeout(()=>{ if(heroVideo.readyState < 2){ heroVideo.style.display='none'; } }, 2500);
+</script>
+
+</body>
+</html>
